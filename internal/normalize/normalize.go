@@ -113,12 +113,12 @@ func Collapse(s string) string {
 	return b.String()
 }
 
-func isASCIIAlnum(s string) bool {
+func isLettersDigits(s string) bool {
 	if s == "" {
 		return false
 	}
 	for _, r := range s {
-		if !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9') {
+		if !unicode.IsLetter(r) && !unicode.IsDigit(r) {
 			return false
 		}
 	}
@@ -130,17 +130,23 @@ func isASCIIAlnum(s string) bool {
 // case, so ports do not need Unicode-aware lowercasing.
 func FoldTable() map[string]string {
 	ranges := [][2]rune{
-		{0x00A0, 0x024F}, // Latin-1 supplement, Latin Extended-A/B
-		{0x0370, 0x03FF}, // Greek
-		{0x0400, 0x04FF}, // Cyrillic
-		{0x1E00, 0x1EFF}, // Latin Extended Additional
-		{0xFF01, 0xFF5E}, // Fullwidth forms
+		{0x00A0, 0x024F},   // Latin-1 supplement, Latin Extended-A/B
+		{0x0370, 0x03FF},   // Greek
+		{0x0400, 0x04FF},   // Cyrillic
+		{0x1E00, 0x1EFF},   // Latin Extended Additional
+		{0x2070, 0x209F},   // super/subscripts
+		{0x2100, 0x218F},   // letterlike symbols, roman numerals
+		{0x2460, 0x24FF},   // circled letters and digits
+		{0xFF01, 0xFF5E},   // Fullwidth forms
+		{0x1D400, 0x1D7FF}, // mathematical alphanumerics (bold, italic, script...)
+		{0x1F130, 0x1F189}, // squared and negative squared/circled letters
+		{0x1F1E6, 0x1F1FF}, // regional indicators (flag letters)
 	}
 	t := map[string]string{}
 	for _, rg := range ranges {
 		for r := rg[0]; r <= rg[1]; r++ {
 			out := normalize(string(r), Options{}, false)
-			if out != string(r) && isASCIIAlnum(out) {
+			if out != string(r) && isLettersDigits(out) {
 				t[string(r)] = out
 			}
 		}

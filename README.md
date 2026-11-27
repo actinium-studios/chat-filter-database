@@ -5,6 +5,9 @@
 > [!WARNING]
 > This repository contains sensitive or harmful language used exclusively for moderation and filtering.
 
+> [!IMPORTANT]
+> This repo contains English only blocked words if you would like to add different languages please make a PR.
+
 ---
 
 ## Purpose
@@ -17,6 +20,10 @@ Actinium Studios needs a database of harmful language, to filter chat messages w
 go run ./cmd/generate --out out
 ```
 Rest coming soon.
+
+## Sources
+We use multiple sources for getting our lists.
+Ill add the links soon once i find sources.
 
 ## License
 

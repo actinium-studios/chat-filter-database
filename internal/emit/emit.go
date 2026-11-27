@@ -9,6 +9,7 @@ import (
 
 // Data is what every writer receives.
 type Data struct {
+	Base       string // output base name, e.g. "blocked-slurs"
 	Version    string
 	Categories []string
 	Words      []string
@@ -26,6 +27,10 @@ var Formats = map[string][]Writer{
 	"lua":   {Lua{}},
 	"txt":   {Txt{}},
 	"rules": {RulesJSON{}, RulesLua{}},
+	"js":    {JS{}, JSTypes{}},
+	"gd":    {GDScript{}},
+	"cs":    {CSharp{}},
+	"cpp":   {CPP{}},
 }
 
 // Names returns the registered format names, sorted.

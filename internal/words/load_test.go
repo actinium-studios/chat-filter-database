@@ -14,7 +14,7 @@ func TestParseAndBuild(t *testing.T) {
 	if len(entries) != 4 {
 		t.Fatalf("got %d entries", len(entries))
 	}
-	got, cats := Build(entries, []string{"Class"}, map[string]bool{"slur": true})
+	got, cats, _ := Build(entries, []string{"Class"}, map[string]bool{"slur": true})
 	if len(got) != 1 || got[0] != "badword" {
 		t.Errorf("words = %v", got)
 	}
@@ -26,5 +26,13 @@ func TestParseAndBuild(t *testing.T) {
 func TestBadCategory(t *testing.T) {
 	if _, err := Parse(strings.NewReader("word,Bad Cat\n"), "t"); err == nil {
 		t.Error("expected error")
+	}
+}
+
+func TestEmptyEntries(t *testing.T) {
+	entries, _ := Parse(strings.NewReader("\U0001F600,slur\nreal,slur\n"), "t")
+	got, _, empty := Build(entries, nil, nil)
+	if len(got) != 1 || len(empty) != 1 {
+		t.Errorf("words=%v empty=%v", got, empty)
 	}
 }

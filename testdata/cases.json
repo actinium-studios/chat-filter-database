@@ -1,0 +1,41 @@
+{
+  "comment": "Generate with testdata/words.csv, then every port must hit all of 'hit' and none of 'miss' (whole-word mode).",
+  "hit": [
+    "you are a badword",
+    "BADWORD",
+    "b4dw0rd",
+    "b.a.d.w.o.r.d",
+    "b a d w o r d",
+    "baaadwooord",
+    "b\u00e1dw\u00f3rd",
+    "B\u00c1DW\u00d3RD",
+    "b\u0430dword",
+    "bad\u200bword",
+    "b\u0337a\u0334dword",
+    "\uff42\uff41\uff44\uff57\uff4f\uff52\uff44",
+    "\ud835\udc1b\ud835\udc1a\ud835\udc1d\ud835\udc30\ud835\udc28\ud835\udc2b\ud835\udc1d",
+    "\u24d1\u24d0\u24d3\u24e6\u24de\u24e1\u24d3",
+    "ass",
+    "what an @$$",
+    "badword\ud83d\ude00",
+    "\ud83d\ude00badword",
+    "b\ud83d\ude00a\ud83d\ude00d\ud83d\ude00w\ud83d\ude00o\ud83d\ude00r\ud83d\ude00d",
+    "\ud83c\udd71\ufe0f4dw0rd",
+    "\ud83c\udde7\ud83c\udde6\ud83c\udde9\ud83c\uddfc\ud83c\uddf4\ud83c\uddf7\ud83c\udde9",
+    "you are a badword\ud83e\udd21\ud83d\udc4d",
+    "b\u2074dword"
+  ],
+  "miss": [
+    "hello there",
+    "classic",
+    "I have 5 cats",
+    "bad word",
+    "assassin",
+    "as is",
+    "assss",
+    "I love \ud83d\ude00 pizza \ud83c\udf55",
+    "hello\ud83d\ude00world",
+    "classic \ud83d\udc4d",
+    "\ud83d\ude00"
+  ]
+}

@@ -77,7 +77,10 @@ func main() {
 		fail("%v", err)
 	}
 
-	list, usedCats := words.Build(entries, wl, catSet)
+	list, usedCats, empty := words.Build(entries, wl, catSet)
+	if len(empty) > 0 {
+		fmt.Fprintf(os.Stderr, "warning: %d entries normalize to nothing and were skipped (emoji-only or symbol-only entries are not supported): %s\n", len(empty), strings.Join(empty, " "))
+	}
 	if len(list) == 0 {
 		fail("no words matched (categories: %s)", *categories)
 	}
@@ -85,7 +88,7 @@ func main() {
 		fail("%v", err)
 	}
 
-	data := emit.Data{Version: version, Categories: usedCats, Words: list}
+	data := emit.Data{Base: *name, Version: version, Categories: usedCats, Words: list}
 	for _, f := range chosen {
 		for _, w := range emit.Formats[f] {
 			path := filepath.Join(*out, w.Filename(*name))

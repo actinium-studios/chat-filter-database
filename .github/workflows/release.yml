@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: validate version
         run: |
@@ -42,27 +43,24 @@ jobs:
       - run: go vet ./...
       - run: go test ./...
 
-      # NOTE: not "dist/": GoReleaser owns that folder and wipes it.
       - name: generate data files
         run: |
           # slurs/hate only (for 13+ games), plus the normalization rules
           go run -ldflags "-X main.version=$VERSION" ./cmd/generate \
             --categories slur,hate --name blocked-slurs --out out/data \
-            --format json,lua,txt,rules
+            --format json,lua,txt,rules,js,gd,cs,cpp
           # everything, for stricter games
           go run -ldflags "-X main.version=$VERSION" ./cmd/generate \
             --categories all --name blocked-all --out out/data \
-            --format json,lua,txt
+            --format json,lua,txt,js,gd,cs,cpp
+          (cd out/data && sha256sum * > checksums.txt)
           ls -l out/data
 
-      - name: create and push tag
+      # creates the tag and the release, and attaches the data files
+      - name: publish release
         run: |
-          git tag "$VERSION"
-          git push origin "$VERSION"
-
-      - uses: goreleaser/goreleaser-action@v6
-        with:
-          version: "~> v2"
-          args: release --clean
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          gh release create "$VERSION" out/data/* \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
+            --generate-notes
+            

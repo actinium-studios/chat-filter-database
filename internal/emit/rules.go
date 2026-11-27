@@ -41,6 +41,7 @@ func (RulesJSON) Write(w io.Writer, _ Data) error {
 		"fold":                     normalize.FoldTable(),
 		"invisible_ranges":         ranges(normalize.InvisibleRanges),
 		"mark_ranges":              ranges(normalize.MarkRanges),
+		"separator_ranges":         ranges(normalize.SeparatorRanges),
 		"collapse_min_word_length": normalize.CollapseMinLen,
 	})
 }
@@ -83,6 +84,7 @@ func (RulesLua) Write(w io.Writer, _ Data) error {
 	writeLuaMap(bw, "fold", normalize.FoldTable())
 	writeLuaRanges(bw, "invisible_ranges", ranges(normalize.InvisibleRanges))
 	writeLuaRanges(bw, "mark_ranges", ranges(normalize.MarkRanges))
+	writeLuaRanges(bw, "separator_ranges", ranges(normalize.SeparatorRanges))
 	fmt.Fprintf(bw, "\tcollapse_min_word_length = %d,\n", normalize.CollapseMinLen)
 	bw.WriteString("}\n")
 	return bw.Flush()

@@ -119,8 +119,9 @@ var ListOptions = normalize.Options{StripSeparators: true}
 
 // Build normalizes, filters by category (nil/empty = all), removes
 // whitelisted words, dedupes and sorts. It also returns the categories that
-// actually contributed words.
-func Build(entries []Entry, whitelist []string, cats map[string]bool) (words, usedCats []string) {
+// actually contributed words, and the raw entries that normalized to nothing
+// (for example emoji-only entries) and were therefore dropped.
+func Build(entries []Entry, whitelist []string, cats map[string]bool) (words, usedCats, empty []string) {
 	skip := map[string]bool{}
 	for _, w := range whitelist {
 		skip[normalize.Normalize(w, ListOptions)] = true
@@ -132,7 +133,11 @@ func Build(entries []Entry, whitelist []string, cats map[string]bool) (words, us
 			continue
 		}
 		n := normalize.Normalize(e.Word, ListOptions)
-		if n == "" || skip[n] || seen[n] {
+		if n == "" {
+			empty = append(empty, e.Word)
+			continue
+		}
+		if skip[n] || seen[n] {
 			continue
 		}
 		seen[n] = true
@@ -144,5 +149,5 @@ func Build(entries []Entry, whitelist []string, cats map[string]bool) (words, us
 	}
 	sort.Strings(words)
 	sort.Strings(usedCats)
-	return words, usedCats
+	return words, usedCats, empty
 }

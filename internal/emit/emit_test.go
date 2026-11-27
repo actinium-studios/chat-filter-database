@@ -47,3 +47,42 @@ func TestRulesJSONValid(t *testing.T) {
 		t.Error("invalid JSON")
 	}
 }
+
+func TestPortNamesAndQuoting(t *testing.T) {
+	if got := pascal("blocked-slurs"); got != "BlockedSlurs" {
+		t.Errorf("pascal = %q", got)
+	}
+	if got := snake("Blocked-Slurs"); got != "blocked_slurs" {
+		t.Errorf("snake = %q", got)
+	}
+	if got := pascal("2fast"); got != "Blocked2fast" {
+		t.Errorf("pascal digit = %q", got)
+	}
+	if got := cppQuote("a\"b\\c?é"); got != `"a\"b\\c\?\303\251"` {
+		t.Errorf("cppQuote = %s", got)
+	}
+	if got := csQuote("a\nb"); got != `"a\u000Ab"` {
+		t.Errorf("csQuote = %s", got)
+	}
+}
+
+func TestPortsRender(t *testing.T) {
+	d := Data{Base: "blocked-slurs", Version: "v1", Categories: []string{"slur"}, Words: []string{"badword"}}
+	want := map[string][]string{
+		"js":  {"export function isBlocked", `"badword"`},
+		"gd":  {"class_name BlockedSlurs", `"badword": true`},
+		"cs":  {"public static class BlockedSlurs", `"badword"`},
+		"cpp": {"namespace blocked_slurs", `"badword"`},
+	}
+	for format, needles := range want {
+		var buf bytes.Buffer
+		if err := Formats[format][0].Write(&buf, d); err != nil {
+			t.Fatalf("%s: %v", format, err)
+		}
+		for _, n := range needles {
+			if !strings.Contains(buf.String(), n) {
+				t.Errorf("%s output missing %q", format, n)
+			}
+		}
+	}
+}

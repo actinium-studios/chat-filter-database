@@ -33,8 +33,32 @@ var Extras = map[rune]string{
 // characters, bidi controls, soft hyphen, tag characters, filler characters).
 var InvisibleRanges = [][2]rune{
 	{0x00AD, 0x00AD}, {0x180E, 0x180E}, {0x200B, 0x200F},
+	{0xFE00, 0xFE0F}, // variation selectors (emoji "VS16" etc.)
 	{0x202A, 0x202E}, {0x2060, 0x2064}, {0x3164, 0x3164},
 	{0xFEFF, 0xFEFF}, {0xE0000, 0xE007F},
+}
+
+// SeparatorRanges are symbol and punctuation blocks (emoji, arrows, dingbats,
+// CJK punctuation...). Ports treat these characters as spaces, so an emoji
+// next to a word does not glue onto it ("badword😀" is still "badword").
+// Characters in the fold table (circled letters, fullwidth forms, super/
+// subscripts...) are folded first and are not affected.
+var SeparatorRanges = [][2]rune{
+	{0x00A0, 0x00BF}, {0x00D7, 0x00D7}, {0x00F7, 0x00F7},
+	{0x2000, 0x2BFF}, {0x2E00, 0x2E7F}, {0x3000, 0x303F},
+	{0x1F000, 0x1FAFF},
+}
+
+func init() {
+	// Emoji that stand in for letters: regional indicators and the negative
+	// circled / negative squared letters. Unicode has no decomposition for
+	// these, so they are added by hand.
+	for i := rune(0); i < 26; i++ {
+		l := 'a' + i
+		Confusables[0x1F1E6+i] = l // regional indicators
+		Confusables[0x1F150+i] = l // negative circled
+		Confusables[0x1F170+i] = l // negative squared (the "B button" etc.)
+	}
 }
 
 // MarkRanges lists the main combining-mark blocks. The Go implementation
@@ -53,6 +77,7 @@ const CollapseMinLen = 4
 var Pipeline = []string{
 	"1. Unicode NFKD decomposition (Go only; Lua ports use the fold table instead)",
 	"2. Drop invisible characters (invisible_ranges)",
+	"2b. Treat characters in separator_ranges (emoji, symbols, punctuation) as spaces, unless the fold table maps them to a letter or digit",
 	"3. Drop combining marks (mark_ranges), except after scripts that use marks for meaning (Thai, Indic, Arabic, Hebrew, kana, etc.)",
 	"4. Lowercase and fold lookalikes/accents to ASCII (fold table)",
 	"5. Apply leet substitutions (leet table)",
