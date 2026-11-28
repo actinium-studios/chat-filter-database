@@ -11,7 +11,7 @@ import (
 	"text/template"
 	"unicode/utf8"
 
-	"github.com/actinium-studios/slur-database/internal/normalize"
+	"github.com/actinium-studios/chat-filter-database/internal/normalize"
 )
 
 // The ports (JS, GDScript, C#, C++) are self-contained files: word list,

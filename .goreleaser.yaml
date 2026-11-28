@@ -1,10 +1,10 @@
 version: 2
-project_name: slur-database
+project_name: chat-filter-database
 
 builds:
-  - id: slur-database
+  - id: chat-filter-database
     main: ./cmd/generate
-    binary: slur-database
+    binary: chat-filter-database
     env: [CGO_ENABLED=0]
     goos: [linux, windows, darwin]
     goarch: [amd64, arm64]

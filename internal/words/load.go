@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/actinium-studios/slur-database/internal/normalize"
+	"github.com/actinium-studios/chat-filter-database/internal/normalize"
 )
 
 // Entry is one raw line of a wordlist: word,category,source.

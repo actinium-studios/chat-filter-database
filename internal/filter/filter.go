@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/actinium-studios/slur-database/internal/normalize"
+	"github.com/actinium-studios/chat-filter-database/internal/normalize"
 )
 
 // Mode selects how text is matched against the word list.

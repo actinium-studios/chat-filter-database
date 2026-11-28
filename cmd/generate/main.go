@@ -1,4 +1,4 @@
-// Command slur-database generates blocklist files (JSON, Lua, text) and the
+// Command chat-filter-database generates blocklist files (JSON, Lua, text) and the
 // normalization rules needed to match them, from categorized wordlists.
 package main
 
@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/actinium-studios/slur-database/internal/emit"
-	"github.com/actinium-studios/slur-database/internal/words"
+	"github.com/actinium-studios/chat-filter-database/internal/emit"
+	"github.com/actinium-studios/chat-filter-database/internal/words"
 )
 
 // set at release time: -ldflags "-X main.version=v1.2.3"
