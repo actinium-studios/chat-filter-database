@@ -6,12 +6,20 @@ fags,slur,original
 nigger,slur,original
 nigga,slur,original
 niggatron,slur,original
-chigger,slur,original
 ching chong,slur,original
 pujeet,slur,original
+chink,slur,safetext
+wetback,slur,safetext
+beaner,slur,safetext
+kike,slur,safetext
+gook,slur,safetext
+dyke,slur,safetext
+tranny,slur,safetext
 
 shitskin,hate,original
 shitskinned,hate,original
+heil hitler,hate,safetext
+
 
 porn,sexual,original
 csam,sexual,original
@@ -24,4 +32,13 @@ sex,sexual,original
 ejaculation,sexual,original
 nsfw,sexual,original
 nude,sexual,original
+blowjob,sexual,safetext
+suckdick,sexual,safetext
+pussy,sexual,safetext
+dick,sexual,safetext
+cock,sexual,safetext
+penis,sexual,safetext
+handjob,sexual,safetext
+cocksucker,sexual,safetext
+gangbang,sexual,safetext
 

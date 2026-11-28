@@ -23,7 +23,7 @@ Rest coming soon.
 
 ## Sources
 We use multiple sources for getting our lists.
-Ill add the links soon once i find sources.
+Safetext: https://github.com/r-db/safetext/
 
 ## License
 
