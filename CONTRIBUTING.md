@@ -8,7 +8,7 @@ Edit `wordlists/blacklist.csv` (CSV, one entry per line):
 word,category,source
 ```
 
-- **category**: `slur`, `hate`, `sexual`, `profanity` (though we are not using), or `general`. Games pick
+- **category**: `slur`, `hate`, `sexual`, `profanity` (though we are not using), or `general`, `violent`.
   which categories they want, so put each word in the most specific one.
   Plain profanity must **not** go in `slur`.
 - **source**: where the entry came from (a list, dataset, or "original"), so
